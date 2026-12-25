@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مقارنة بين حسابين | Badgedex</title>
+<meta name="description" content="قارن بين حسابين في GitHub: الشارات والنجوم والمتابعون والمستودعات، جنبًا إلى جنب.">
+<meta name="theme-color" content="#1b2c9e">
+<link rel="canonical" href="https://badgedex.vercel.app/compare">
+<link rel="alternate" hreflang="ar" href="https://badgedex.vercel.app/compare?lang=ar">
+<link rel="alternate" hreflang="en" href="https://badgedex.vercel.app/compare?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://badgedex.vercel.app/compare">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://badgedex.vercel.app/compare">
+<meta property="og:title" content="مقارنة بين حسابين | Badgedex">
+<meta property="og:description" content="قارن بين حسابين في GitHub. Compare two GitHub accounts.">
+<meta property="og:image" content="https://badgedex.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script>
+// نحدد اللغة قبل رسم الصفحة: الرابط، ثم اختيار الزائر، ثم لغة متصفحه.
+(function (root) {
+  var lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'ar' && lang !== 'en') { try { lang = localStorage.getItem('lang'); } catch (e) { lang = null; } }
+  if (lang !== 'ar' && lang !== 'en') lang = /^ar/i.test(navigator.language || 'ar') ? 'ar' : 'en';
+  if (lang === 'en') { root.lang = 'en'; root.dir = 'ltr'; root.classList.add('translating'); setTimeout(function () { root.classList.remove('translating'); }, 3000); }
+})(document.documentElement);
+</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g class="line"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></g></symbol>
+    <symbol id="i-album" viewBox="0 0 24 24"><g class="line"><rect x="3" y="6" width="13" height="15" rx="2.5"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V17"/><circle cx="9.5" cy="13.5" r="3"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path class="line" d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path class="line" d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><g class="line"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 4.2 2.4c-1 .6-1.5 1.2-1.5 2.3M12 17.2v.1"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path class="line" d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11H9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path class="line" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g class="line"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path class="line" d="M6 9.5l6 6 6-6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g class="line"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12v.1"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path class="line" d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path class="line" d="M5 21V4M5 5c4-2.5 7 2 13.5 0v9C12 16 9 11.5 5 14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g class="line"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-8 14-8 15 0"/></g></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><g class="line"><circle cx="6.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="13" r="2.5"/><path d="M6.5 8v8M6.5 8c0 4 4 5 8.5 5"/></g></symbol>
+    <symbol id="i-versus" viewBox="0 0 24 24"><path class="line" d="M7 4L3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 8l4.7 4L12 5.5l3.8 6.5 4.7-4-1.7 10.5H5.2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path class="line" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path class="line" d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path class="line" d="M8 6h12M8 12h12M8 18h12M4 6v.1M4 12v.1M4 18v.1"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#form" data-t="skipForm">انتقل إلى المقارنة</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/" dir="ltr">
+      <img src="assets/logo.svg" alt="" width="44" height="44">
+      <span>Badgedex</span>
+    </a>
+    <nav data-t-label="navLabel" aria-label="أقسام الموقع">
+      <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="links" data-t-label="menu" aria-label="القائمة"><svg class="i"><use href="#i-menu"/></svg><svg class="i"><use href="#i-close"/></svg></button>
+      <div class="links" id="links">
+        <a class="jump" href="/#album"><svg class="i"><use href="#i-album"/></svg><span data-t="navAlbum">الألبوم</span></a>
+        <a class="jump" href="/compare" aria-current="page"><svg class="i"><use href="#i-versus"/></svg><span data-t="navCompare">مقارنة</span></a>
+        <a class="jump" href="/#how"><svg class="i"><use href="#i-target"/></svg><span data-t="navHow">كيف يعمل</span></a>
+        <a class="jump" href="/#faq"><svg class="i"><use href="#i-help"/></svg><span data-t="navFaq">الأسئلة</span></a>
+        <a class="jump star" href="https://github.com/aliqasimnasser1-afk/badgedex" target="_blank" rel="noopener"><svg class="i"><use href="#i-star"/></svg><span data-t="navStar">ادعم المشروع</span></a>
+      </div>
+      <button type="button" class="lang" id="lang" lang="en" dir="ltr"><svg class="i"><use href="#i-globe"/></svg><span>English</span></button>
+      <a class="btn small light repo" href="https://github.com/aliqasimnasser1-afk/badgedex" target="_blank" rel="noopener"><svg class="i"><use href="#i-star"/></svg><span data-t="navStar">ادعم المشروع</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="arena wrap">
+    <div class="intro">
+      <h1 data-t="cmpTitle">قارن بين حسابين في GitHub</h1>
+      <p class="lead" data-t="cmpIntro">اكتب اسمين لترى شاراتهما وأرقامهما جنبًا إلى جنب.</p>
+    </div>
+    <form id="form" novalidate>
+      <div class="picks">
+        <div class="pick">
+          <label for="a" data-t="cmpFirst">الحساب الأول</label>
+          <div class="input" dir="ltr">
+            <span aria-hidden="true">github.com/</span>
+            <input id="a" name="a" type="text" placeholder="username" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="a-error">
+          </div>
+          <p class="status error" id="a-error" role="status"></p>
+        </div>
+        <span class="vs" aria-hidden="true">VS</span>
+        <div class="pick">
+          <label for="b" data-t="cmpSecond">الحساب الثاني</label>
+          <div class="input" dir="ltr">
+            <span aria-hidden="true">github.com/</span>
+            <input id="b" name="b" type="text" placeholder="username" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-describedby="b-error">
+          </div>
+          <p class="status error" id="b-error" role="status"></p>
+        </div>
+      </div>
+      <button type="submit" id="submit" class="btn"><svg class="i"><use href="#i-versus"/></svg><span data-t="cmpSubmit">قارن</span></button>
+      <p class="try"><span data-t="tryText">تريد التجربة أولًا؟</span> <button type="button" id="demo" data-t="cmpDemo">قارن torvalds مع gvanrossum</button></p>
+    </form>
+    <noscript>Badgedex needs JavaScript. يحتاج الموقع إلى تفعيل JavaScript.</noscript>
+  </section>
+
+  <section id="verdict" class="owner wrap" data-t-label="cmpResult" aria-label="نتيجة المقارنة" tabindex="-1" hidden>
+    <div class="plate verdict">
+      <span class="medal"><svg class="i"><use href="#i-crown"/></svg></span>
+      <div>
+        <p class="says" id="verdict-text"></p>
+        <p id="verdict-note"></p>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn dark" id="download"><svg class="i"><use href="#i-download"/></svg><span data-t="cmpDownload">نزّل الصورة</span></button>
+        <button type="button" class="btn outline" id="share"><svg class="i"><use href="#i-link"/></svg><span data-t="copy">انسخ الرابط</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="versus wrap" data-t-label="navCompare" aria-label="مقارنة">
+    <article class="side" id="side-a"></article>
+    <article class="side" id="side-b"></article>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" dir="ltr">
+        <img src="assets/logo.svg" alt="" width="44" height="44" loading="lazy">
+        <span>Badgedex</span>
+      </a>
+      <p data-t="about">مشروع مستقل ومفتوح المصدر برخصة MIT، ولا يتبع GitHub رسميًا. جميع النتائج تقديرية.</p>
+    </div>
+    <ul>
+      <li><a href="https://github.com/aliqasimnasser1-afk/badgedex" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg><span data-t="footCode">الشيفرة المصدرية</span></a></li>
+      <li><a href="https://github.com/aliqasimnasser1-afk/badgedex/issues/new" target="_blank" rel="noopener"><svg class="i"><use href="#i-flag"/></svg><span data-t="footIssue">الإبلاغ عن مشكلة</span></a></li>
+      <li><a href="https://github.com/aliqasimnasser1-afk" target="_blank" rel="noopener"><svg class="i"><use href="#i-user"/></svg><span data-t="footDev">حساب المطوّر</span></a></li>
+      <li><a href="https://github.com/Schweinepriester/github-profile-achievements" target="_blank" rel="noopener"><svg class="i"><use href="#i-list"/></svg><span data-t="footLevels">مصدر أرقام المستويات</span></a></li>
+    </ul>
+  </div>
+</footer>
+<script src="text.js"></script>
+<script src="core.js"></script>
+<script src="compare.js"></script>
+</body>
+</html>

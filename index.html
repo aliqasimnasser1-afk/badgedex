@@ -53,6 +53,10 @@
     <symbol id="i-flag" viewBox="0 0 24 24"><path class="line" d="M5 21V4M5 5c4-2.5 7 2 13.5 0v9C12 16 9 11.5 5 14"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><g class="line"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-8 14-8 15 0"/></g></symbol>
     <symbol id="i-merge" viewBox="0 0 24 24"><g class="line"><circle cx="6.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="13" r="2.5"/><path d="M6.5 8v8M6.5 8c0 4 4 5 8.5 5"/></g></symbol>
+    <symbol id="i-versus" viewBox="0 0 24 24"><path class="line" d="M7 4L3 8l4 4M3 8h13M17 12l4 4-4 4M21 16H8"/></symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3.5 8l4.7 4L12 5.5l3.8 6.5 4.7-4-1.7 10.5H5.2z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path class="line" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path class="line" d="M6 6l12 12M18 6L6 18"/></symbol>
     <symbol id="i-list" viewBox="0 0 24 24"><path class="line" d="M8 6h12M8 12h12M8 18h12M4 6v.1M4 12v.1M4 18v.1"/></symbol>
   </defs>
 </svg>
@@ -66,9 +70,14 @@
       <span>Badgedex</span>
     </a>
     <nav data-t-label="navLabel" aria-label="أقسام الموقع">
-      <a class="jump" href="#album" data-t="navAlbum">الألبوم</a>
-      <a class="jump" href="#how" data-t="navHow">كيف يعمل</a>
-      <a class="jump" href="#faq" data-t="navFaq">الأسئلة</a>
+      <button type="button" class="menu" id="menu" aria-expanded="false" aria-controls="links" data-t-label="menu" aria-label="القائمة"><svg class="i"><use href="#i-menu"/></svg><svg class="i"><use href="#i-close"/></svg></button>
+      <div class="links" id="links">
+        <a class="jump" href="#album"><svg class="i"><use href="#i-album"/></svg><span data-t="navAlbum">الألبوم</span></a>
+        <a class="jump" href="/compare"><svg class="i"><use href="#i-versus"/></svg><span data-t="navCompare">مقارنة</span></a>
+        <a class="jump" href="#how"><svg class="i"><use href="#i-target"/></svg><span data-t="navHow">كيف يعمل</span></a>
+        <a class="jump" href="#faq"><svg class="i"><use href="#i-help"/></svg><span data-t="navFaq">الأسئلة</span></a>
+        <a class="jump star" href="https://github.com/aliqasimnasser1-afk/badgedex" target="_blank" rel="noopener"><svg class="i"><use href="#i-star"/></svg><span data-t="navStar">ادعم المشروع</span></a>
+      </div>
       <button type="button" class="lang" id="lang" lang="en" dir="ltr"><svg class="i"><use href="#i-globe"/></svg><span>English</span></button>
       <a class="btn small light repo" href="https://github.com/aliqasimnasser1-afk/badgedex" target="_blank" rel="noopener"><svg class="i"><use href="#i-star"/></svg><span data-t="navStar">ادعم المشروع</span></a>
     </nav>
@@ -136,8 +145,8 @@
     <h2 id="faq-title" data-t="faqTitle">الأسئلة الشائعة</h2>
     <div class="questions">
       <details><summary><span data-t="q1">لماذا تختلف النتيجة عن حسابي؟</span><svg class="i"><use href="#i-chevron"/></svg></summary><p data-t="a1">نعتمد على النشاط العام فقط، ولا ينشر GitHub شروط الشارات كاملة. وقد يتأخر ظهور الشارة في حسابك حتى 24 ساعة.</p></details>
-      <details><summary><span data-t="q2">هل تُحفظ بياناتي؟</span><svg class="i"><use href="#i-chevron"/></svg></summary><p data-t="a2">لا. يقرأ متصفحك البيانات العامة من GitHub مباشرة، وتبقى اختياراتك محفوظة على جهازك.</p></details>
-      <details><summary><span data-t="q3">لماذا تظهر رسالة حد الطلبات؟</span><svg class="i"><use href="#i-chevron"/></svg></summary><p data-t="a3">يحدد GitHub عدد عمليات البحث في الدقيقة لمن لم يسجل دخوله. انتظر دقيقة ثم حاول مجددًا.</p></details>
+      <details><summary><span data-t="q2">هل تُحفظ بياناتي؟</span><svg class="i"><use href="#i-chevron"/></svg></summary><p data-t="a2">لا نطلب أي بيانات خاصة. تُحفظ نتيجة البحث العامة مؤقتًا لمدة ساعة لتسريع الموقع، وتبقى اختياراتك على جهازك.</p></details>
+      <details><summary><span data-t="q3">لماذا تظهر رسالة حد الطلبات؟</span><svg class="i"><use href="#i-chevron"/></svg></summary><p data-t="a3">يحدد GitHub عدد الطلبات المسموح بها. تظهر الرسالة نادرًا عند كثرة البحث، فانتظر قليلًا ثم حاول مجددًا.</p></details>
       <details><summary><span data-t="q4">هل تُحتسب المشاريع الخاصة؟</span><svg class="i"><use href="#i-chevron"/></svg></summary><p data-t="a4">لا، تعتمد النتائج على المشاريع العامة فقط.</p></details>
     </div>
   </section>
@@ -161,6 +170,7 @@
   </div>
 </footer>
 <script src="text.js"></script>
+<script src="core.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
