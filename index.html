@@ -2,66 +2,165 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Badgedex | ألبوم شارات GitHub</title>
-<meta property="og:title" content="Badgedex | ألبوم شارات GitHub">
-<meta property="og:description" content="اكتب اسم أي مستخدم في GitHub وشوف شاراته وكم باقي له على الشارة الجاية.">
+<meta name="description" content="اكتب اسم أي مستخدم في GitHub لترى شاراته في ألبوم واحد، وما يتبقى له للوصول إلى الشارة التالية.">
+<meta name="theme-color" content="#1b2c9e">
+<link rel="canonical" href="https://badgedex.vercel.app/">
+<link rel="alternate" hreflang="ar" href="https://badgedex.vercel.app/?lang=ar">
+<link rel="alternate" hreflang="en" href="https://badgedex.vercel.app/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://badgedex.vercel.app/">
 <meta property="og:type" content="website">
-<meta name="description" content="اكتب اسم أي مستخدم في GitHub وشوف شاراته وكم باقي له على الشارة الجاية.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23ffd02e'/%3E%3Cpath d='M16 6l3 7 7 .6-5.400 4.700 1.700 7L16 21.500 9.700 25.300l1.700-7L6 13.600l7-.6z' fill='%23141b4d'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://badgedex.vercel.app/">
+<meta property="og:title" content="Badgedex | ألبوم شارات GitHub">
+<meta property="og:description" content="Your GitHub badges in one album. شارات GitHub في ألبوم واحد.">
+<meta property="og:image" content="https://badgedex.vercel.app/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
 <link rel="stylesheet" href="style.css">
+<script>
+// نحدد اللغة قبل رسم الصفحة: الرابط، ثم اختيار الزائر، ثم لغة متصفحه.
+(function (root) {
+  var lang = new URLSearchParams(location.search).get('lang');
+  if (lang !== 'ar' && lang !== 'en') { try { lang = localStorage.getItem('lang'); } catch (e) { lang = null; } }
+  if (lang !== 'ar' && lang !== 'en') lang = /^ar/i.test(navigator.language || 'ar') ? 'ar' : 'en';
+  if (lang === 'en') { root.lang = 'en'; root.dir = 'ltr'; root.classList.add('translating'); setTimeout(function () { root.classList.remove('translating'); }, 3000); }
+})(document.documentElement);
+</script>
 </head>
 <body>
-<header class="cover">
-  <h1><bdi>Badgedex</bdi></h1>
-  <p>ألبوم شارات <bdi>GitHub</bdi>. اكتب اسم المستخدم، وشوف وش ملصوق في ألبومه وكم باقي له على الشارة الجاية.</p>
-  <form id="form" novalidate>
-    <label for="user">اسم المستخدم في GitHub</label>
-    <div class="field">
-      <div class="input" dir="ltr">
-        <span aria-hidden="true">github.com/</span>
-        <input id="user" name="u" type="text" placeholder="username" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="status">
-      </div>
-      <button type="submit" id="submit">افتح الألبوم</button>
-    </div>
-  </form>
-  <p id="status" class="status" role="status"></p>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" d="M12 3l2.7 5.7 6.3.8-4.6 4.3 1.2 6.2L12 17l-5.6 3 1.2-6.2L3 9.5l6.3-.8z"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><g class="line"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></g></symbol>
+    <symbol id="i-album" viewBox="0 0 24 24"><g class="line"><rect x="3" y="6" width="13" height="15" rx="2.5"/><path d="M8 3h10.5A2.5 2.5 0 0 1 21 5.5V17"/><circle cx="9.5" cy="13.5" r="3"/></g></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path class="line" d="M12 4v11M7 10.5l5 5 5-5M4.5 20h15"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path class="line" d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><g class="line"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.3a2.8 2.8 0 1 1 4.2 2.4c-1 .6-1.5 1.2-1.5 2.3M12 17.2v.1"/></g></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path class="line" d="M8 5L4 9l4 4M4 9h10a5.5 5.5 0 0 1 0 11H9"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path class="line" d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><g class="line"><rect x="5" y="11" width="14" height="9.5" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path class="line" d="M6 9.5l6 6 6-6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><g class="line"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12v.1"/></g></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path class="line" d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 5l-3 14"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path class="line" d="M5 21V4M5 5c4-2.5 7 2 13.5 0v9C12 16 9 11.5 5 14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><g class="line"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c1-8 14-8 15 0"/></g></symbol>
+    <symbol id="i-merge" viewBox="0 0 24 24"><g class="line"><circle cx="6.5" cy="5.5" r="2.5"/><circle cx="6.5" cy="18.5" r="2.5"/><circle cx="17.5" cy="13" r="2.5"/><path d="M6.5 8v8M6.5 8c0 4 4 5 8.5 5"/></g></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path class="line" d="M8 6h12M8 12h12M8 18h12M4 6v.1M4 12v.1M4 18v.1"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#album" data-t="skip">انتقل إلى الألبوم</a>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="/" dir="ltr">
+      <img src="assets/logo.svg" alt="" width="44" height="44">
+      <span>Badgedex</span>
+    </a>
+    <nav data-t-label="navLabel" aria-label="أقسام الموقع">
+      <a class="jump" href="#album" data-t="navAlbum">الألبوم</a>
+      <a class="jump" href="#how" data-t="navHow">كيف يعمل</a>
+      <a class="jump" href="#faq" data-t="navFaq">الأسئلة</a>
+      <button type="button" class="lang" id="lang" lang="en" dir="ltr"><svg class="i"><use href="#i-globe"/></svg><span>English</span></button>
+      <a class="btn small light repo" href="https://github.com/aliqasimnasser1-afk/badgedex" target="_blank" rel="noopener"><svg class="i"><use href="#i-star"/></svg><span data-t="navStar">ادعم المشروع</span></a>
+    </nav>
+  </div>
 </header>
 
-<main class="album">
-  <section id="owner" class="owner" aria-label="صاحب الألبوم" hidden>
-    <img id="avatar" alt="" width="72" height="72">
-    <div>
-      <a id="name" target="_blank" rel="noopener"></a>
-      <p id="summary"></p>
+<main>
+  <section class="hero wrap">
+    <div class="intro">
+      <h1 data-t="title">شاراتك في GitHub، كلها في ألبوم واحد</h1>
+      <p class="lead" data-t="lead">اكتب اسم المستخدم لترى الشارات التي حصل عليها، وما يتبقى له للوصول إلى الشارة التالية.</p>
+      <form id="form" novalidate>
+        <label for="user" data-t="label">اسم المستخدم في GitHub</label>
+        <div class="field">
+          <div class="input" dir="ltr">
+            <span aria-hidden="true">github.com/</span>
+            <input id="user" name="u" type="text" placeholder="username" autocomplete="off" autocapitalize="none" spellcheck="false" enterkeyhint="go" aria-describedby="status">
+          </div>
+          <button type="submit" id="submit" class="btn"><svg class="i"><use href="#i-album"/></svg><span data-t="submit">افتح الألبوم</span></button>
+        </div>
+      </form>
+      <p id="status" class="status" role="status"></p>
+      <p class="try"><span data-t="tryText">تريد التجربة أولًا؟</span> <button type="button" id="demo" data-t="tryButton">افتح ألبوم torvalds</button></p>
+      <noscript>Badgedex needs JavaScript. يحتاج الموقع إلى تفعيل JavaScript.</noscript>
     </div>
-    <div class="actions">
-      <button type="button" id="image">نزّل صورة الألبوم</button>
-      <button type="button" id="share">انسخ رابط الألبوم</button>
+    <div class="stage" aria-hidden="true"><div class="fan" id="fan"></div></div>
+  </section>
+
+  <section id="owner" class="owner wrap" data-t-label="ownerLabel" aria-label="صاحب الألبوم" tabindex="-1" hidden>
+    <div class="plate">
+      <img id="avatar" alt="" width="112" height="112">
+      <div class="who">
+        <a id="name" target="_blank" rel="noopener"></a>
+        <p id="login" dir="ltr"></p>
+        <div class="pips" id="pips" aria-hidden="true"></div>
+      </div>
+      <dl class="stats" id="stats"></dl>
+      <p class="next" id="next"></p>
+      <div class="actions">
+        <button type="button" class="btn dark" data-act="image"><svg class="i"><use href="#i-download"/></svg><span data-t="download">نزّل البطاقة</span></button>
+        <button type="button" class="btn outline" id="share"><svg class="i"><use href="#i-link"/></svg><span data-t="copy">انسخ الرابط</span></button>
+      </div>
     </div>
   </section>
 
-  <div class="spread">
-    <section class="page" aria-labelledby="auto-title">
-      <h2 id="auto-title">نحسبها لك</h2>
-      <p class="hint">من نشاط الحساب العام في GitHub.</p>
-      <ul id="auto" class="slots"></ul>
-    </section>
-    <section class="page" aria-labelledby="manual-title">
-      <h2 id="manual-title">علّمها بنفسك</h2>
-      <p class="hint">GitHub ما يعطينا بياناتها. اللي تعلّمه ينحفظ في متصفحك فقط.</p>
-      <ul id="manual" class="slots"></ul>
-      <p class="retired"><strong>ما عاد تنلصق:</strong> <bdi>Arctic Code Vault Contributor</bdi> و<bdi>Mars 2020 Contributor</bdi>، انتهى وقتهم.</p>
-    </section>
-  </div>
+  <section class="album wrap" id="album" aria-labelledby="album-title">
+    <div class="heading">
+      <h2 id="album-title" data-t="albumTitle">ألبوم الشارات</h2>
+      <p data-t="albumText">أربع شارات نحسبها من النشاط العام للحساب، وثلاث تحددها بنفسك وتُحفظ في متصفحك.</p>
+    </div>
+    <ul class="cards" id="cards"></ul>
+    <p class="retired" data-t="retired">شارتا Arctic Code Vault Contributor وMars 2020 Contributor خارج الألبوم، لأن الحصول عليهما لم يعد ممكنًا.</p>
+  </section>
+
+  <section class="how wrap" id="how" aria-labelledby="how-title">
+    <h2 id="how-title" data-t="howTitle">كيف يعمل Badgedex</h2>
+    <ol>
+      <li><span class="medal"><svg class="i"><use href="#i-user"/></svg></span><h3 data-t="step1">اكتب اسم المستخدم</h3><p data-t="step1Text">يكفي الاسم أو رابط الحساب. لا تحتاج إلى تسجيل دخول.</p></li>
+      <li><span class="medal"><svg class="i"><use href="#i-target"/></svg></span><h3 data-t="step2">تابع تقدمك</h3><p data-t="step2Text">ترى شاراتك، ومستوى كل منها، وأقرب هدف يمكنك الوصول إليه.</p></li>
+      <li><span class="medal"><svg class="i"><use href="#i-download"/></svg></span><h3 data-t="step3">شارك بطاقتك</h3><p data-t="step3Text">نزّل بطاقة عالية الدقة تجمع شاراتك، أو أرسل رابط ألبومك.</p></li>
+    </ol>
+  </section>
+
+  <section class="faq wrap" id="faq" aria-labelledby="faq-title">
+    <h2 id="faq-title" data-t="faqTitle">الأسئلة الشائعة</h2>
+    <div class="questions">
+      <details><summary><span data-t="q1">لماذا تختلف النتيجة عن حسابي؟</span><svg class="i"><use href="#i-chevron"/></svg></summary><p data-t="a1">نعتمد على النشاط العام فقط، ولا ينشر GitHub شروط الشارات كاملة. وقد يتأخر ظهور الشارة في حسابك حتى 24 ساعة.</p></details>
+      <details><summary><span data-t="q2">هل تُحفظ بياناتي؟</span><svg class="i"><use href="#i-chevron"/></svg></summary><p data-t="a2">لا. يقرأ متصفحك البيانات العامة من GitHub مباشرة، وتبقى اختياراتك محفوظة على جهازك.</p></details>
+      <details><summary><span data-t="q3">لماذا تظهر رسالة حد الطلبات؟</span><svg class="i"><use href="#i-chevron"/></svg></summary><p data-t="a3">يحدد GitHub عدد عمليات البحث في الدقيقة لمن لم يسجل دخوله. انتظر دقيقة ثم حاول مجددًا.</p></details>
+      <details><summary><span data-t="q4">هل تُحتسب المشاريع الخاصة؟</span><svg class="i"><use href="#i-chevron"/></svg></summary><p data-t="a4">لا، تعتمد النتائج على المشاريع العامة فقط.</p></details>
+    </div>
+  </section>
 </main>
 
-<footer>
-  <p>مشروع مستقل، ما له علاقة رسمية بـ <bdi>GitHub</bdi>. النتائج تقديرية، لأن شروط الشارات ما تُنشر كاملة. والنشاط في المشاريع الخاصة ما ينحسب هنا.</p>
+<footer class="foot">
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="/" dir="ltr">
+        <img src="assets/logo.svg" alt="" width="44" height="44" loading="lazy">
+        <span>Badgedex</span>
+      </a>
+      <p data-t="about">مشروع مستقل ومفتوح المصدر برخصة MIT، ولا يتبع GitHub رسميًا. جميع النتائج تقديرية.</p>
+    </div>
+    <ul>
+      <li><a href="https://github.com/aliqasimnasser1-afk/badgedex" target="_blank" rel="noopener"><svg class="i"><use href="#i-code"/></svg><span data-t="footCode">الشيفرة المصدرية</span></a></li>
+      <li><a href="https://github.com/aliqasimnasser1-afk/badgedex/issues/new" target="_blank" rel="noopener"><svg class="i"><use href="#i-flag"/></svg><span data-t="footIssue">الإبلاغ عن مشكلة</span></a></li>
+      <li><a href="https://github.com/aliqasimnasser1-afk" target="_blank" rel="noopener"><svg class="i"><use href="#i-user"/></svg><span data-t="footDev">حساب المطوّر</span></a></li>
+      <li><a href="https://github.com/Schweinepriester/github-profile-achievements" target="_blank" rel="noopener"><svg class="i"><use href="#i-list"/></svg><span data-t="footLevels">مصدر أرقام المستويات</span></a></li>
+    </ul>
+  </div>
 </footer>
+<script src="text.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
