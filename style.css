@@ -46,9 +46,13 @@ form label { display: block; font-weight: 600; margin-bottom: .4rem; }
 
 /* Owner */
 .owner { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; color: #fff; margin-bottom: 1.5rem; }
-.owner > div { flex: 1 1 14rem; min-width: 0; }
+.owner > div:not(.actions) { flex: 1 1 14rem; min-width: 0; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
 .owner img { border-radius: 50%; border: 4px solid #fff; background: #fff; }
 .owner a { color: #fff; font-weight: 600; font-size: 1.25rem; overflow-wrap: anywhere; }
+#image { background: var(--yellow); color: var(--ink); border: 2px solid var(--yellow); border-radius: 10px; padding: .5rem 1rem; font-weight: 600; }
+#image:hover { background: #ffdd66; }
+#image:disabled { opacity: .7; cursor: progress; }
 #share { background: none; color: #fff; border: 2px solid #fff; border-radius: 10px; padding: .5rem 1rem; }
 #share:hover { background: #fff; color: var(--cobalt); }
 

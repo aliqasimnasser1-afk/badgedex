@@ -192,11 +192,13 @@ function renderSlot(badge, index, animate) {
   return li;
 }
 
-function renderSummary() {
+function summaryText() {
   const count = BADGES.filter(isEarned).length;
-  $('summary').textContent = count === BADGES.length
-    ? 'الألبوم كامل!'
-    : `ملصوق ${count} من ${BADGES.length}`;
+  return count === BADGES.length ? 'الألبوم كامل!' : `ملصوق ${count} من ${BADGES.length}`;
+}
+
+function renderSummary() {
+  $('summary').textContent = summaryText();
 }
 
 function render(animate = false) {
@@ -210,6 +212,118 @@ function render(animate = false) {
   $('name').textContent = name || login;
   $('name').href = `https://github.com/${login}`;
   renderSummary();
+}
+
+/* ---------- صورة الألبوم ---------- */
+const loadImage = (src) => new Promise((resolve, reject) => {
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => resolve(img);
+  img.onerror = reject;
+  img.src = src;
+});
+
+// الـ SVG كصورة مستقلة يحتاج xmlns ومقاس صريح، وإلا ما يرسمه Firefox.
+const loadArt = (id) => loadImage(`data:image/svg+xml,${encodeURIComponent(
+  ART[id].replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" '),
+)}`);
+
+function drawCircle(ctx, img, x, y, r) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x, y, r, 0, Math.PI * 2);
+  ctx.clip();
+  ctx.drawImage(img, x - r, y - r, r * 2, r * 2);
+  ctx.restore();
+}
+
+function drawSticker(ctx, img, x, y, r, earned, tilt) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.beginPath();
+  ctx.arc(0, 0, r, 0, Math.PI * 2);
+  if (earned) {
+    ctx.save();
+    ctx.shadowColor = 'rgb(20 27 77 / .35)';
+    ctx.shadowBlur = 5;
+    ctx.shadowOffsetY = 3;
+    ctx.fillStyle = '#fff';
+    ctx.fill();
+    ctx.restore();
+    ctx.rotate(tilt * Math.PI / 180);
+    drawCircle(ctx, img, 0, 0, r - 8);
+  } else {
+    ctx.setLineDash([9, 7]);
+    ctx.lineWidth = 3;
+    ctx.strokeStyle = '#a9b6e6';
+    ctx.stroke();
+    ctx.globalAlpha = 0.16;
+    drawCircle(ctx, img, 0, 0, r - 9);
+  }
+  ctx.restore();
+}
+
+async function albumImage() {
+  const { login, name, avatar } = current.user;
+  // نثبّت الحالة قبل التحميل، عشان ما تتغير لو انفتح ألبوم ثاني.
+  const summary = summaryText();
+  const earned = BADGES.map(isEarned);
+  const [photo, ...arts] = await Promise.all([
+    loadImage(avatar).catch(() => null),
+    ...BADGES.map((b) => loadArt(b.art)),
+    document.fonts.load('80px Lalezar', 'Badgedex').catch(() => null),
+    document.fonts.load('600 40px "Readex Pro"', 'ملصوق Aa').catch(() => null),
+  ]);
+
+  const canvas = document.createElement('canvas');
+  canvas.width = 1200;
+  canvas.height = 630;
+  const ctx = canvas.getContext('2d');
+  const body = '"Readex Pro", Tahoma, sans-serif';
+  const text = (value, x, y, font, color, align, dir = 'rtl', maxWidth) => {
+    ctx.font = font;
+    ctx.fillStyle = color;
+    ctx.textAlign = align;
+    ctx.direction = dir;
+    ctx.fillText(value, x, y, maxWidth);
+  };
+
+  ctx.fillStyle = '#2740c4';
+  ctx.fillRect(0, 0, 1200, 630);
+
+  let right = 1140;
+  if (photo) {
+    ctx.fillStyle = '#fff';
+    ctx.beginPath();
+    ctx.arc(1080, 118, 60, 0, Math.PI * 2);
+    ctx.fill();
+    drawCircle(ctx, photo, 1080, 118, 55);
+    right = 996;
+  }
+  text(name || login, right, 110, `600 42px ${body}`, '#fff', 'right', 'rtl', right - 480);
+  text(summary, right, 164, `400 32px ${body}`, '#fff', 'right');
+  text('Badgedex', 60, 140, '80px Lalezar, Tahoma, sans-serif', '#ffd02e', 'left', 'ltr');
+
+  ctx.fillStyle = '#edf2ff';
+  ctx.beginPath();
+  ctx.roundRect(40, 222, 1120, 316, 20);
+  ctx.fill();
+
+  const step = 1080 / BADGES.length;
+  BADGES.forEach((badge, i) => {
+    const x = 1140 - step * (i + 0.5);
+    drawSticker(ctx, arts[i], x, 350, 66, earned[i], [-6, 5, -3, 7][i % 4]);
+    badge.name.split(' ').forEach((word, line) => {
+      text(word, x, 458 + line * 28, `600 21px ${body}`, earned[i] ? '#141b4d' : '#6d76a8', 'center', 'ltr');
+    });
+  });
+
+  text('badgedex.vercel.app', 60, 594, `600 26px ${body}`, '#fff', 'left', 'ltr');
+  text('نتائج تقديرية من النشاط العام', 1140, 592, `400 22px ${body}`, '#dfe6ff', 'right');
+
+  return new Promise((resolve, reject) => {
+    canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('toBlob'))), 'image/png');
+  });
 }
 
 /* ---------- التفاعل ---------- */
@@ -265,6 +379,25 @@ async function open(raw) {
 $('form').addEventListener('submit', (event) => {
   event.preventDefault();
   open($('user').value);
+});
+
+$('image').addEventListener('click', async () => {
+  const button = $('image');
+  const file = `badgedex-${current.user.login}.png`;
+  button.disabled = true;
+  button.textContent = 'نجهّز الصورة…';
+  try {
+    const link = el('a');
+    link.href = URL.createObjectURL(await albumImage());
+    link.download = file;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    button.textContent = 'نزلت الصورة';
+  } catch {
+    button.textContent = 'ما انرسمت الصورة، جرّب مرة ثانية';
+  }
+  button.disabled = false;
+  setTimeout(() => { button.textContent = 'نزّل صورة الألبوم'; }, 2500);
 });
 
 $('share').addEventListener('click', async () => {
