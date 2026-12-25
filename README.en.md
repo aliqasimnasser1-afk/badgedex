@@ -30,9 +30,10 @@ Your GitHub profile shows the badges you have, but not how far you are from the 
 - **Frames by tier:** cards turn bronze, silver and gold as you progress in Pull Shark and Starstruck.
 - **Your closest goal:** see which badge is nearest and what is left.
 - **A card to share:** download your album as a high-resolution image, in Arabic or English.
+- **Compare two accounts:** see badges and numbers side by side, with a link and an image to share.
 - **Two full languages:** Arabic and English, picked from your browser automatically.
 - **A link to your album:** send it to anyone and it opens on your badges.
-- **No sign-in:** it never asks for a password and does not store your data.
+- **No sign-in:** it never asks for a password or any private data.
 - **Every device:** from small phones to 4K screens.
 
 ## The album
