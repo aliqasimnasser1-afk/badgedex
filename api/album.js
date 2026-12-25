@@ -6,7 +6,7 @@ const HOUR = 3600;
 const QUICKDRAW_MS = 5 * 60 * 1000;
 const LOGIN = /^[a-z\d][a-z\d_-]{0,38}$/i;
 
-const QUERY = `query ($login: String!, $merged: String!, $yolo: String!, $closed: String!) {
+const QUERY = `query ($login: String!, $merged: String!, $yolo: String!, $closedPrs: String!, $closedIssues: String!) {
   owner: repositoryOwner(login: $login) {
     __typename
     login
@@ -22,12 +22,13 @@ const QUERY = `query ($login: String!, $merged: String!, $yolo: String!, $closed
   }
   merged: search(type: ISSUE, query: $merged, first: 1) { issueCount }
   yolo: search(type: ISSUE, query: $yolo, first: 1) { issueCount }
-  closed: search(type: ISSUE, query: $closed, first: 100) {
+  closedPrs: search(type: ISSUE, query: $closedPrs, first: 100) {
     issueCount
-    nodes {
-      ... on Issue { createdAt closedAt }
-      ... on PullRequest { createdAt closedAt }
-    }
+    nodes { ... on PullRequest { createdAt closedAt } }
+  }
+  closedIssues: search(type: ISSUE, query: $closedIssues, first: 100) {
+    issueCount
+    nodes { ... on Issue { createdAt closedAt } }
   }
 }`;
 
@@ -39,16 +40,17 @@ function send(res, status, body, seconds = 0) {
   res.end(JSON.stringify(body));
 }
 
-function toStats({ owner, merged, yolo, closed }) {
+function toStats({ owner, merged, yolo, closedPrs, closedIssues }) {
   const failed = { failed: true };
+  const closed = closedPrs && closedIssues && [closedPrs, closedIssues];
   const top = owner.repositories?.nodes[0];
   return {
     'pull-shark': merged ? { count: merged.issueCount } : failed,
     starstruck: owner.repositories ? { count: top?.stargazerCount ?? 0, repo: top?.name } : failed,
     yolo: yolo ? { found: yolo.issueCount > 0 } : failed,
     quickdraw: closed ? {
-      found: closed.nodes.some((item) => item && new Date(item.closedAt) - new Date(item.createdAt) <= QUICKDRAW_MS),
-      partial: closed.issueCount > closed.nodes.length,
+      found: closed.some(({ nodes }) => nodes.some((item) => item && new Date(item.closedAt) - new Date(item.createdAt) <= QUICKDRAW_MS)),
+      partial: closed.some(({ issueCount, nodes }) => issueCount > nodes.length),
     } : failed,
   };
 }
@@ -70,7 +72,9 @@ module.exports = async function handler(req, res) {
           login,
           merged: `author:${login} type:pr is:merged is:public`,
           yolo: `author:${login} user:${login} type:pr is:merged review:none is:public`,
-          closed: `author:${login} is:closed is:public sort:created-desc`,
+          // النوع لازم يكون محدد: بدونه التوكن المقيّد (fine-grained) ما يرجّع كل النتائج.
+          closedPrs: `author:${login} type:pr is:closed is:public sort:created-desc`,
+          closedIssues: `author:${login} type:issue is:closed is:public sort:created-desc`,
         },
       }),
       signal: AbortSignal.timeout(8000),
